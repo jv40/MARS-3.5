@@ -26,11 +26,11 @@ def create_local_model():
     client = AsyncOpenAI(
         base_url="http://localhost:11434/v1",
         api_key="ollama",
-        timeout=15,
+        timeout=20,
     )
 
     return OpenAIChatCompletionsModel(
-        model="qwen2.5:1.5b",
+        model="qwen3:4b",
         openai_client=client,
     )
 
@@ -65,7 +65,7 @@ def create_agent() -> Agent:
         )
 
     return Agent(
-        name="TaskAndCalendarManager",
+        name="TaskManager",
         # instructions=(
         #     "Use read_tasks for task questions and changes. "
         #     "Use read_calendar and get_today for calendar questions. "
@@ -89,11 +89,11 @@ def create_agent() -> Agent:
             "Use add_calendar_items for calendar changes. "
             "Never answer a calendar question from memory. "
         ),
-        # model=create_local_model(),
-        model=create_large_model(),
+        model=create_local_model(),
+        # model=create_large_model(),
         model_settings=ModelSettings(
             temperature=0,
-            max_tokens=80,
+            max_tokens=60,
         ),
         tools=TOOLS,
     )

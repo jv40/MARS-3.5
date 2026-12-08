@@ -33,7 +33,7 @@ async def main():
 
         # result = await Runner.run(agent, question)
         # print(f"\nAssistant: {result.final_output}")
-        print(await run_question(agent, question))
+        print(f"\nAssistant: {await run_question(agent, question)}")
 
 
 if __name__ == "__main__":
