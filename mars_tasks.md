@@ -1,3 +1,4 @@
 # Tasks
 - [x] Hello World!
-- [ ] hot dog!
+- [ ] send email
+- [ ] Write essay
