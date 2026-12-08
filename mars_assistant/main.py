@@ -2,11 +2,10 @@ import asyncio
 
 from agents import Runner
 
-from .agent import create_agent
+from .agent import create_agent, Agent
 
 
-async def run_question(question: str):
-    agent = create_agent()
+async def run_question(agent: Agent, question: str):
     result = await Runner.run(agent, question)
 
     if result.final_output and result.final_output.strip():
@@ -14,7 +13,6 @@ async def run_question(question: str):
 
     for item in reversed(result.new_items):
         output = getattr(item, "output", None)
-
         if isinstance(output, str) and output.strip():
             return output.strip()
 
@@ -33,8 +31,9 @@ async def main():
         if question.lower() in {"quit", "exit", "stop"}:
             break
 
-        result = await Runner.run(agent, question)
-        print(f"\nAssistant: {result.final_output}")
+        # result = await Runner.run(agent, question)
+        # print(f"\nAssistant: {result.final_output}")
+        print(await run_question(agent, question))
 
 
 if __name__ == "__main__":

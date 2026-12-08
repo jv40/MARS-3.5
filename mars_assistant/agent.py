@@ -66,14 +66,28 @@ def create_agent() -> Agent:
 
     return Agent(
         name="TaskAndCalendarManager",
+        # instructions=(
+        #     "Use read_tasks for task questions and changes. "
+        #     "Use read_calendar and get_today for calendar questions. "
+        #     "Use add_tasks_json to add tasks. "
+        #     "Use complete_task to complete tasks. "
+        #     "Use add_calendar_items to add calendar entries. "
+        #     "Preserve existing calendar entries. "
+        #     "If unable to access a tool/complete a task say this."
+        #     "Reply briefly in one short sentence."
+        # ),
         instructions=(
+            "You manage tasks and a calendar. "
+            "For any question about a class, event, schedule, today, "
+            "tomorrow, or a weekday, call get_today and read_calendar. "
+            "Use get_today when the request includes today or tomorrow. "
+            "Read calendar.json from read_calendar to determine matching "
+            "schedule days and event dates. "
             "Use read_tasks for task questions and changes. "
-            "Use read_calendar and get_today for calendar questions. "
-            "Use add_tasks_json to add tasks. "
-            "Use complete_task to complete tasks. "
-            "Use add_calendar_items to add calendar entries. "
-            "Preserve existing calendar entries. "
-            "Reply briefly in one short sentence."
+            "Use add_tasks_json for adding tasks. "
+            "Use complete_task for completing tasks. "
+            "Use add_calendar_items for calendar changes. "
+            "Never answer a calendar question from memory. "
         ),
         # model=create_local_model(),
         model=create_large_model(),

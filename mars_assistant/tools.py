@@ -101,7 +101,8 @@ def read_calendar_data() -> dict:
 
 @function_tool
 def read_calendar() -> str:
-    """Read schedule items and events."""
+    """Read the complete calendar.json schedule and events.
+    Call this before answering any class or calendar question."""
     if not CALENDAR_FILE.exists():
         return '{"schedule":[],"events":[]}'
 
@@ -110,7 +111,8 @@ def read_calendar() -> str:
 
 @function_tool
 def get_today() -> str:
-    """Return the current date and weekday."""
+    """Get the current date and weekday.
+    Call this before resolving today or tomorrow."""
     today = date.today()
     return f"{today.isoformat()} ({today.strftime('%A')})"
 
@@ -124,22 +126,22 @@ def add_calendar_items(calendar_json: str) -> str:
         return f"Invalid calendar JSON: {error}"
 
     data = read_calendar_data()
-    schedule_added = 0
-    events_added = 0
+    added_schedule = 0
+    added_events = 0
 
     for schedule_item in calendar.schedule:
         schedule_dict = schedule_item.model_dump()
 
         if schedule_dict not in data["schedule"]:
             data["schedule"].append(schedule_dict)
-            schedule_added += 1
+            added_schedule += 1
 
     for event in calendar.events:
         event_dict = event.model_dump()
 
         if event_dict not in data["events"]:
             data["events"].append(event_dict)
-            events_added += 1
+            added_events += 1
 
     CALENDAR_FILE.write_text(
         json.dumps(data, indent=2, ensure_ascii=False) + "\n",
@@ -147,8 +149,8 @@ def add_calendar_items(calendar_json: str) -> str:
     )
 
     return (
-        f"Added {schedule_added} schedule item(s) "
-        f"and {events_added} event(s)."
+        f"Added {added_schedule} schedule item(s) "
+        f"and {added_events} event(s)."
     )
 
 
