@@ -20,7 +20,17 @@ from .config import TASK_FILE, CALENDAR_FILE, BASE_DIR
 load_dotenv(BASE_DIR / ".env", override=False)
 
 OPENROUTER_URL = "https://openrouter.ai/api/v1"
-OPENROUTER_MODEL = "nvidia/nemotron-3.5-lightning:free"
+# OPENROUTER_MODEL = "nvidia/nemotron-3.5-lightning:free"
+OPENROUTER_MODEL = "nvidia/nemotron-3-ultra-550b-a55b:free"
+
+AGENTS_FILE = BASE_DIR / "AGENTS.md"
+
+
+def load_agent_instructions() -> str:
+    if not AGENTS_FILE.exists():
+        return ""
+
+    return AGENTS_FILE.read_text(encoding="utf-8")
 
 def create_local_model():
     client = AsyncOpenAI(
@@ -65,7 +75,7 @@ def create_agent() -> Agent:
         )
 
     return Agent(
-        name="TaskManager",
+        name="Mars",
         # instructions=(
         #     "Use read_tasks for task questions and changes. "
         #     "Use read_calendar and get_today for calendar questions. "
@@ -77,23 +87,34 @@ def create_agent() -> Agent:
         #     "Reply briefly in one short sentence."
         # ),
         instructions=(
-            "You manage tasks and a calendar. "
-            "For any question about a class, event, schedule, today, "
-            "tomorrow, or a weekday, call get_today and read_calendar. "
-            "Use get_today when the request includes today or tomorrow. "
-            "Read calendar.json from read_calendar to determine matching "
-            "schedule days and event dates. "
-            "Use read_tasks for task questions and changes. "
-            "Use add_tasks_json for adding tasks. "
-            "Use complete_task for completing tasks. "
-            "Use add_calendar_items for calendar changes. "
-            "Never answer a calendar question from memory. "
+            "You are Mars, a personal task and calendar assistant.\n"
+            "\n"
+            "Tool rules:\n"
+            "- Use read_tasks before answering or changing task information.\n"
+            "- Use add_tasks_json to add tasks.\n"
+            "- Use complete_task to complete tasks.\n"
+            "- Use get_today and read_calendar for calendar questions.\n"
+            "- Use add_calendar_items to change the calendar.\n"
+            "- Never invent calendar or task data.\n"
+            "- Never answer from memory when tools can supply the answer.\n"
+            "\n"
+            "Response rules:\n"
+            "- When asked how many tasks exist, report the count clearly.\n"
+            "- Do not list every task unless the user asks for the task list.\n"
+            "- For a calendar question, report only matching events or schedule "
+            "items for the requested date.\n"
+            "- If no item matches, say that nothing is scheduled.\n"
+            "- Use plain conversational text only.\n"
+            "- Do not use Markdown, headings, lists, JSON, or code blocks.\n"
+            "- Keep the final answer to one or two sentences.\n"
+            "- Use the repository style guidance below:\n"
+            f"{load_agent_instructions()}"
         ),
-        model=create_local_model(),
-        # model=create_large_model(),
+        # model=create_local_model(),
+        model=create_large_model(),
         model_settings=ModelSettings(
             temperature=0,
-            max_tokens=60,
+            max_tokens=140,
         ),
         tools=TOOLS,
     )

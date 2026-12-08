@@ -101,12 +101,33 @@ def read_calendar_data() -> dict:
 
 @function_tool
 def read_calendar() -> str:
-    """Read the complete calendar.json schedule and events.
-    Call this before answering any class or calendar question."""
-    if not CALENDAR_FILE.exists():
-        return '{"schedule":[],"events":[]}'
+    """Read the schedule and events as a concise text summary."""
+    data = read_calendar_data()
+    lines = []
 
-    return CALENDAR_FILE.read_text(encoding="utf-8")
+    if data["schedule"]:
+        lines.append("Schedule:")
+
+        for item in data["schedule"]:
+            days = ", ".join(item["days"])
+            lines.append(
+                f"- {item['item']}: {days}, "
+                f"{item['start_time']} to {item['end_time']}"
+            )
+
+    if data["events"]:
+        lines.append("Events:")
+
+        for event in data["events"]:
+            lines.append(
+                f"- {event['title']}: "
+                f"{event['date']} at {event['time']}"
+            )
+
+    if not lines:
+        return "The calendar is empty."
+
+    return "\n".join(lines)
 
 
 @function_tool

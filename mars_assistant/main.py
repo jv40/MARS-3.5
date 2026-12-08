@@ -6,6 +6,19 @@ from .agent import create_agent, Agent
 from .stt import record_and_transcribe
 from .tts import speak
 
+def conversational_output(text: str) -> str:
+    text = text.strip()
+
+    # Remove simple markdown wrappers and line formatting.
+    text = text.replace("**", "")
+    text = text.replace("__", "")
+    text = text.replace("`", "")
+    text = text.replace("\n", " ")
+    text = text.replace("- [ ]", "")
+    text = text.replace("- [x]", "")
+    text = " ".join(text.split())
+
+    return text
 
 async def run_question(agent: Agent, question: str):
     result = await Runner.run(agent, question)
@@ -35,7 +48,7 @@ async def main():
             try:
                 question = await asyncio.to_thread(
                     record_and_transcribe,
-                    8,
+                    4,
                 )
             except Exception as error:
                 print(f"\nAssistant: {error}")
@@ -48,8 +61,8 @@ async def main():
             print(f"\nYou: {question}")
 
         if question:
-            # print(f"\nAssistant: {await run_question(agent, question)}")
             answer = await run_question(agent, question)
+            print(f"\nAssistant: {answer}")
             await asyncio.to_thread(speak, answer)
 
 
