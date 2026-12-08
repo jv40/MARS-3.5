@@ -4,6 +4,7 @@ from agents import Runner
 
 from .agent import create_agent, Agent
 from .stt import record_and_transcribe
+from .tts import speak
 
 
 async def run_question(agent: Agent, question: str):
@@ -47,7 +48,9 @@ async def main():
             print(f"\nYou: {question}")
 
         if question:
-            print(f"\nAssistant: {await run_question(agent, question)}")
+            # print(f"\nAssistant: {await run_question(agent, question)}")
+            answer = await run_question(agent, question)
+            await asyncio.to_thread(speak, answer)
 
 
 if __name__ == "__main__":
