@@ -1,10 +1,12 @@
 [project]
-authors = [{name = "bpben", email = "yksrotab@gmail.com"}]
+authors = [{name = "jv", email = "vasquez_jonathan@wheatoncollege.edu"}]
 name = "wheaton_llm_class"
-requires-python = ">= 3.10"
+requires-python = ">=3.10"
 version = "0.1.0"
+
 dependencies = [
     "ollama>=0.6.2,<0.7",
+    "openai-agents>=0.2,<1",
     "pydantic>=2.9,<3",
     "python-dotenv>=1.0,<2",
     "requests>=2.32,<3",
@@ -19,11 +21,9 @@ jupyterlab = ">=4.3.5,<5"
 pixi-kernel = ">=0.6.1,<0.7"
 python = "==3.10"
 
+[tool.pixi.feature.extras.pypi-dependencies]
+openai-agents = ">=0.2,<1"
+
 [tool.pixi.environments]
 default = { solve-group = "default" }
-
-[tool.pixi.environments.extras]
-solve-group = "default"
-
-[tool.pixi.environments.extras.pypi-dependencies]
-openai-agents = ">=0.2,<1"
+extras = { features = ["extras"], solve-group = "default" }
