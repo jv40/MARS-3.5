@@ -9,7 +9,7 @@ MODEL_FILE = PROJECT_DIR / "models" / "ggml-base.en.bin"
 WHISPER_CLI = os.environ.get("WHISPER_CLI", "whisper-cli")
 
 
-def record_and_transcribe(seconds: int = 8) -> str:
+def record_and_transcribe(seconds: int = 4) -> str:
     with tempfile.TemporaryDirectory() as directory:
         audio_file = Path(directory) / "question.wav"
 
