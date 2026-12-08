@@ -3,6 +3,7 @@ import asyncio
 from agents import Runner
 
 from .agent import create_agent, Agent
+from .stt import record_and_transcribe
 
 
 async def run_question(agent: Agent, question: str):
@@ -21,19 +22,32 @@ async def run_question(agent: Agent, question: str):
 
 async def main():
     agent = create_agent()
-    print("Assistant ready. Type 'quit' to exit.")
+    print("Assistant ready. Type '/voice' or 'quit'.")
 
     while True:
         question = input("\nYou: ").strip()
 
-        if not question:
-            continue
         if question.lower() in {"quit", "exit", "stop"}:
             break
 
-        # result = await Runner.run(agent, question)
-        # print(f"\nAssistant: {result.final_output}")
-        print(f"\nAssistant: {await run_question(agent, question)}")
+        if question.lower() == "/voice":
+            try:
+                question = await asyncio.to_thread(
+                    record_and_transcribe,
+                    8,
+                )
+            except Exception as error:
+                print(f"\nAssistant: {error}")
+                continue
+
+            if not question:
+                print("\nAssistant: I did not detect any speech.")
+                continue
+
+            print(f"\nYou: {question}")
+
+        if question:
+            print(f"\nAssistant: {await run_question(agent, question)}")
 
 
 if __name__ == "__main__":
