@@ -1,6 +1,6 @@
 # MARS 7
 
-MARS 7 is an AI assistant that helps keep track of your tasks and calendar. It reads and edits MarkDown files to note all of your responsibilities.
+MARS 7 is an AI assistant that helps keep track of your tasks and calendar. It reads and edits MarkDown files to handle all of your responsibilities.
 
 ## Usage Setup
 **IMPORTANT NOTE**
@@ -12,13 +12,16 @@ After cloning the repo, create a .env file with *your specific* API key.
 2. Install 'pixi'
 3. 'pixi install'
 4. 'pixi install -e extras'
-5. 'pixi run mars_run.py'
+5. 'pixi run python mars_run.py'
 
 ## Future Improvements
+- Ensure type-hinting and proper docstrings for codebase.
+- Optimize for quicker response generation.
 - Create a 'clear_tasks' and 'clear_calendar' function.
 - Add 'open_wake_word' functionality to allow for continuous running.
+- Tweak AGENTS.md to provide desired response sentiment.
 - Modify 'stt' module to wait for end of sentence instead of listening for a specific number of seconds.
-- Modify AGENTS.md to allow user to add user data as context.
+- Modify AGENTS.md to allow user to add user data as necessary context for response generation.
 - Google Calendar integration.
 - Obsidian integration.
 - Implement RAG.
