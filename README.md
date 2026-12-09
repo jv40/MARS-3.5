@@ -12,7 +12,7 @@ After cloning the repo, create a .env file with *your specific* API key.
 2. Install 'pixi'
 3. 'pixi install'
 4. 'pixi install -e extras'
-5. 'pixi run python mars_run.py'
+5. 'pixi run python run_mars.py'
 
 ## Future Improvements
 - Ensure type-hinting and proper docstrings for codebase.
@@ -25,4 +25,4 @@ After cloning the repo, create a .env file with *your specific* API key.
 - Google Calendar integration.
 - Obsidian integration.
 - Implement RAG.
-- Add study buddy capabilities.
+- Add "study buddy" capabilities.
