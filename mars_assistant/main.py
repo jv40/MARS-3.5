@@ -60,10 +60,15 @@ async def main():
 
             print(f"\nYou: {question}")
 
-        if question:
+            # Speak the answer if "/voice"
+            if question:
+                answer = await run_question(agent, question)
+                print(f"\nAssistant: {answer}")
+                await asyncio.to_thread(speak, answer)
+
+        else:
             answer = await run_question(agent, question)
             print(f"\nAssistant: {answer}")
-            await asyncio.to_thread(speak, answer)
 
 
 if __name__ == "__main__":
