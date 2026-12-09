@@ -76,16 +76,6 @@ def create_agent() -> Agent:
 
     return Agent(
         name="Mars",
-        # instructions=(
-        #     "Use read_tasks for task questions and changes. "
-        #     "Use read_calendar and get_today for calendar questions. "
-        #     "Use add_tasks_json to add tasks. "
-        #     "Use complete_task to complete tasks. "
-        #     "Use add_calendar_items to add calendar entries. "
-        #     "Preserve existing calendar entries. "
-        #     "If unable to access a tool/complete a task say this."
-        #     "Reply briefly in one short sentence."
-        # ),
         instructions=(
             "You are Mars, a personal task and calendar assistant.\n"
             "\n"
@@ -113,8 +103,8 @@ def create_agent() -> Agent:
         # model=create_local_model(),
         model=create_large_model(),
         model_settings=ModelSettings(
-            temperature=0,
-            max_tokens=140,
+            temperature=0.2,
+            max_tokens=150,
         ),
         tools=TOOLS,
     )
