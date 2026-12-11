@@ -2,3 +2,6 @@
 __pycache__/
 *.py[cod]
 models/ggml-base.en.bin
+models/ggml-base.en.bin
+**/__pycache__/
+*.pyc
