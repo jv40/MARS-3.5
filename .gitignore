@@ -1,4 +1,4 @@
 .env
 __pycache__/
 *.py[cod]
-models/piper/ggml-base.en.bin
+models/ggml-base.en.bin
