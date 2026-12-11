@@ -1,4 +1,4 @@
 .env
 __pycache__/
 *.py[cod]
-mars_assistant/models/ggml-base.en.bin
+models/ggml-base.en.bin
